@@ -20,6 +20,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A build takes under a minute; without a cap a stalled clone or pip
+    # install would hold a runner for GitHub's six-hour default (2026-11-23,
+    # with the apps' Actions measures).
+    timeout-minutes: 10
     steps:
       - name: Checkout docs repo
         uses: actions/checkout@v4
@@ -61,6 +65,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
