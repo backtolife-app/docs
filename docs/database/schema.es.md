@@ -19,7 +19,7 @@ La única tabla de usuarios para todos los roles. Admin, User estándar (hijo) y
 |---|---|---|
 | id | bigint PK | |
 | name | string nullable | |
-| surname | string nullable | *(Añadido 2026-06-05)* |
+| surname | string nullable | *(Añadido 2026-06-05. Obligatorio en la API al registrarse por correo y en toda edición de perfil desde 2026-12-02; la columna sigue nullable por las filas anteriores a junio de 2026 y por un inicio social cuyo proveedor no da apellido)* |
 | date_of_birth | date nullable | *(Añadido 2026-06-05)* |
 | email | string nullable (único por rol) | |
 | email_verified_at | timestamp nullable | |

@@ -19,7 +19,7 @@ The single user table for every role. Admin, standard User (child), and Parent a
 |---|---|---|
 | id | bigint PK | |
 | name | string nullable | |
-| surname | string nullable | *(Added 2026-06-05)* |
+| surname | string nullable | *(Added 2026-06-05. Required by the API at email signup and on every profile edit since 2026-12-02; the column stays nullable for the rows before June 2026 and for a social sign-in whose provider gives no family name)* |
 | date_of_birth | date nullable | *(Added 2026-06-05)* |
 | email | string nullable (unique per role) | |
 | email_verified_at | timestamp nullable | |
