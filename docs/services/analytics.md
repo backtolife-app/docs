@@ -48,7 +48,7 @@ Screen views alone do not show where a parent gets stuck, so the outcome of each
 
 | Event | App | When | Properties |
 |-------|-----|------|------------|
-| `signup_completed` | Parent | An account is created: the email code is accepted, or Google / Apple sign-in creates a new account. | `method`: `email`, `google`, `apple`. |
+| `signup_completed` | Parent, User | An account is created: the email code is accepted, or Google / Apple sign-in creates a new account. User since 2 December 2026 (user-app#410). | `method`: `email`, `google`, `apple`. |
 | `login_completed` | Parent | An existing account signs in. | `method`: as above. |
 | `login_failed` | Parent | A sign-in or sign-up call fails. | `method`: as above. `reason`: `invalid_credentials` (wrong email or password), `not_allowed` (unverified account or wrong account type), `invalid_input`, `too_many_attempts`, `offline` (no answer from the backend), `server` (backend error), `provider` (Google or Apple failed before the backend was called), `http_<code>`, `other`. Never the server's message text. |
 
@@ -58,9 +58,9 @@ The paywall in both apps is RevenueCat's own screen. Plan taps and the purchase 
 
 | Event | App | When | Properties |
 |-------|-----|------|------------|
-| `paywall_shown` | Parent, User | RevenueCat's paywall was presented. Not fired when the user is already entitled and nothing shows. | `trigger`: what opened it. Parent: `premium_lock`. User: `premium_gate`, `family_premium`, `pro_row`, `profile`, `feed_counter` (the feed pill's "Block them" without Premium). |
-| `purchase_completed` | Parent, User | The paywall closed with a purchase. | `result: purchased`, `trigger`. |
-| `paywall_closed` | Parent, User | The paywall closed without a purchase. | `result`: `cancelled`, `restored`, `error`. `trigger`. |
+| `paywall_shown` | Parent, User | RevenueCat's paywall is about to be presented. User: sent before the sheet opens since 2 December 2026, so a kill while it is open still counts a view; skipped for a Premium person, whom RevenueCat shows nothing. Parent: sent after it closes. | `trigger`: what opened it. Parent: `premium_lock`. User: one name per entry, never a shared default: `filter_row`, `scroll_budget`, `locked_rule`, `locked_filter`, `post_mode`, `profile`, `family_premium`, `subscription_screen`, `tour_end`, each rule's own name and the Reels protection's. |
+| `purchase_completed` | Parent, User | The paywall closed with a purchase, or (User) with a restore. | `result`: `purchased` or `restored`; `restored: true` on a restore (User); `trigger`. |
+| `paywall_closed` | Parent, User | The paywall closed without a purchase. | `result`: `cancelled`, `error` (Parent also `restored`). `trigger`. |
 
 ### Linking a child and a parent
 
@@ -78,7 +78,7 @@ The paywall in both apps is RevenueCat's own screen. Plan taps and the purchase 
 | `block_created` | Parent, User | An app block is turned on. Parent: the per-app toggle in App Blocking setup. User: the child's own self-block. | `where`: `app_blocking_setup` (Parent), `self` (User). |
 | `block_removed` | Parent, User | An app block is turned off. | Same as above. |
 | `schedule_created` | Parent, User | A rule is saved. Fired at the start of the save, so a failed save still counts as an attempt. | `rule`: Parent `bedtime` `screen_time` `strict_schedule` `allday_filters` `always_on`. User `strict_schedule`. |
-| `filters_changed` | Parent | A content filter switch is flipped. | `filter`: the filter key. `enabled`: true/false. `where`: `school`, `night`, `setup_wizard`. |
+| `filters_changed` | Parent, User | A content filter switch is flipped. User since 2 December 2026 (user-app#410): every flip of a network's toggle. | Parent: `filter`: the filter key. `enabled`: true/false. `where`: `school`, `night`, `setup_wizard`. User: `network` (instagram, youtube, twitter, tiktok, facebook), `filter`: the toggle's name, `on`: true/false. |
 | `limit_enabled` | User | The child saves their own daily limit. | `enabled`: true when a limit is set, false when cleared. |
 
 ### Support
