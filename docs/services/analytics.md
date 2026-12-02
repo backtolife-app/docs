@@ -40,7 +40,7 @@ Names are `snake_case`. "Parent" and "User" say which app sends the event.
 | `onboarding_step_viewed` | Parent, User | A step of a guided flow appears. Parent: the pre-signup onboarding flow and the setup wizard. User: the app tour. | `flow`: `onboarding`, `setup_wizard`, `tour`. `step`: the step's name in code. `index` (onboarding flow only): 0-based position. |
 | `onboarding_step_completed` | Parent, User | The user moves forward from a step. Fired for the last step too, so the flow's completion is its last step's completion. | Same as above. |
 | `onboarding_skipped` | User | The tour is skipped. | `flow: tour`, `step`: where it was skipped. |
-| `acquisition_source_selected` | Parent | The "how did you hear about us" step is answered. Not fired on skip. | `source`: `reddit` `facebook` `instagram` `tiktok` `youtube` `press` `friend` `school` `search` `other`. *Pending: added when the acquisition-source branch merges.* |
+| `acquisition_source_selected` | Parent | The "how did you hear about us" step is answered. Not fired on skip. | `source`: `reddit` `facebook` `instagram` `tiktok` `youtube` `press` `friend` `school` `search` `other`. Sent since 2 December 2026 (parent-app#138). |
 
 ### Sign-in (parent app, issue #107)
 
@@ -123,7 +123,7 @@ The invite funnel, from opening the screen to the two free months. The first thr
 
 | Event | App | When |
 |-------|-----|------|
-| `Application Installed` | both | First launch after install. |
+| `Application Installed` | both | First launch after install, as PostHog's SDK sees it; on some phones an update counts too. The install mark to read is the apps' own `first_open`, sent once per install. |
 | `Application Opened` | both | Every launch and every return from the background. |
 | `Application Backgrounded` | both | The app goes to the background. |
 | `$screen` | both | A named route is shown. See the screen tables. |
