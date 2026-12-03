@@ -45,6 +45,11 @@ jobs:
           git clone --depth 1 --branch main https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/backtolife-app/backend.git /tmp/backend
           cp -r /tmp/backend/docs/. docs/backend/
 
+      - name: Clone website docs
+        run: |
+          git clone --depth 1 --branch main https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/backtolife-app/website.git /tmp/website
+          cp -r /tmp/website/docs/. docs/website/
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

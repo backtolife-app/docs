@@ -94,6 +94,11 @@ nav:
       - API:
           - Authentication: backend/api/authentication.md
           - Endpoints: backend/api/endpoints.md
+  - Website:
+      - Overview: website/index.md
+      - Pages and Addresses: website/pages.md
+      - Deploy and Operations: website/deploy.md
+      - Channel Links and Tracking: website/tracking.md
   - Database:
       - Overview: database/index.md
       - Schema Reference: database/schema.md

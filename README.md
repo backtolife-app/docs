@@ -27,6 +27,7 @@ multirepo pulls:
   app/docs/*      → served under /app/
   parent/docs/*   → served under /parent/
   backend/docs/*  → served under /backend/
+  website/docs/*  → served under /website/
 ```
 
 ---
@@ -38,8 +39,9 @@ multirepo pulls:
 | `github.com/backtolife/app` | Flutter child app — setup, architecture, features, API, security |
 | `github.com/backtolife/parent` | Flutter parent app — setup, features, API, data models, security |
 | `github.com/backtolife/backend` | Laravel API — setup, configuration, authentication, endpoints |
+| `github.com/backtolife/website` | The static public site: pages and addresses, deploy and operations, channel links |
 
-All three are private. The deploy workflow uses a `GH_TOKEN` secret with `repo` read access to clone them. Add it at **Settings → Secrets and variables → Actions → New repository secret**.
+All four are private. The deploy workflow uses a `GH_TOKEN` secret with `repo` read access to clone them. Add it at **Settings → Secrets and variables → Actions → New repository secret**.
 
 ---
 

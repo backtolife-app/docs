@@ -9,6 +9,7 @@ Bienvenido al centro de documentación centralizado de la plataforma **Back To L
 | [App](app/index.md) | Aplicación móvil Flutter — cliente iOS y Android del niño | `app/` |
 | [App para Padres](parent/index.md) | Aplicación Flutter para padres — panel, controles, gráficos de tiempo de pantalla | `parent/` |
 | [Backend](backend/index.md) | API REST Laravel y panel de administración — compartido por ambas apps móviles | `backend/` |
+| [Web](website/index.md) | El sitio público en backtolife.site: páginas estáticas, despliegue, enlaces por canal | `website/` |
 
 ## Pautas Globales
 

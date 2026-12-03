@@ -9,6 +9,7 @@ Welcome to the centralised documentation hub for the **Back To Life** platform. 
 | [App](app/index.md) | Flutter mobile app — iOS & Android child-side client | `app/` |
 | [Parent App](parent/index.md) | Flutter parent companion app — dashboard, controls, screen time charts | `parent/` |
 | [Backend](backend/index.md) | Laravel REST API & admin panel — shared by both mobile apps | `backend/` |
+| [Website](website/index.md) | The public site at backtolife.site: static pages, deploy, channel links | `website/` |
 
 ## Global Guidelines
 
