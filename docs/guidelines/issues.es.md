@@ -112,6 +112,20 @@ También un **campo del tablero**, junto a Prioridad. El esfuerzo que se espera 
 | `L`      | Una semana aproximadamente |
 | `XL`     | Más de dos semanas         |
 
+#### Estado (columna del tablero)
+
+Un **campo del tablero**: dónde está el issue. El equipo lo mueve según avanza el trabajo; la columna es el estado del issue, nunca el abierto o cerrado de GitHub.
+
+| Columna       | Significado                                                                             |
+| ------------- | --------------------------------------------------------------------------------------- |
+| `Backlog`     | Aún no elegido                                                                          |
+| `Ready`       | Lo que hay que hacer a continuación: elegido, sin construir                             |
+| `In progress` | Todavía falta algo para terminarlo: construido en parte, o a la espera de una respuesta |
+| `In review`   | Construido, a la espera de la prueba en un dispositivo                                  |
+| `Done`        | Probado en un dispositivo, por tests que el equipo acepta, o en producción              |
+
+Una petición nueva empieza en `Backlog`. Un issue abierto para un trabajo ya construido va directo a `In review`.
+
 #### Tipo de Tarea
 
 | Etiqueta           | Cuándo usarla                                        |

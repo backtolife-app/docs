@@ -112,6 +112,20 @@ A **board field** too, next to Priority. The effort the task is expected to take
 | `L`   | About a week             |
 | `XL`  | More than two weeks      |
 
+#### Status (board column)
+
+A **board field**: where the issue stands. The team moves it as the work moves; the column is the state of the issue, never GitHub's open or closed.
+
+| Column        | Meaning                                                                            |
+| ------------- | ---------------------------------------------------------------------------------- |
+| `Backlog`     | Not picked yet                                                                     |
+| `Ready`       | What we need to do next: picked, not built                                         |
+| `In progress` | Something still needs to be done to finish it: part built, or waiting on an answer |
+| `In review`   | Built, waiting for device testing                                                  |
+| `Done`        | Proven on a device, by tests the team accepts, or in production                    |
+
+A new request starts in `Backlog`. An issue opened for work already built goes straight to `In review`.
+
 #### Task Type
 
 | Label              | When to use                                              |
