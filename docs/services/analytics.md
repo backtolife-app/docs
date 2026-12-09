@@ -37,8 +37,8 @@ Names are `snake_case`. "Parent" and "User" say which app sends the event.
 
 | Event | App | When | Properties |
 |-------|-----|------|------------|
-| `onboarding_step_viewed` | Parent, User | A step of a guided flow appears. Parent: the pre-signup onboarding flow and the setup wizard. User: the app tour. | `flow`: `onboarding`, `setup_wizard`, `tour`. `step`: the step's name in code. `index` (onboarding flow only): 0-based position. |
-| `onboarding_step_completed` | Parent, User | The user moves forward from a step. Fired for the last step too, so the flow's completion is its last step's completion. | Same as above. |
+| `onboarding_step_viewed` | Parent, User | A step of a guided flow appears. Parent: the pre-signup onboarding flow and the setup wizard. User: the app tour and, since 9 December 2026 (user-app#569), the Android permission wizard, once per step shown. | `flow`: `onboarding`, `setup_wizard`, `tour`, `permission_wizard`. `step`: the step's name in code (wizard: `usage`, `accessibility`, `overlay`, `backgroundPopup`, `autostart`, `battery`). `index` (onboarding flow and wizard): 0-based position; `total` (wizard): the steps this phone has. |
+| `onboarding_step_completed` | Parent, User | The user moves forward from a step. Fired for the last step too, so the flow's completion is its last step's completion. Wizard: a permission turned granted since the wizard last looked. | Same as above; wizard: `via`, `detected` on the return from the settings or `marked` on "I turned it on". |
 | `onboarding_skipped` | User | The tour is skipped. | `flow: tour`, `step`: where it was skipped. |
 | `acquisition_source_selected` | Parent | The "how did you hear about us" step is answered. Not fired on skip. | `source`: `reddit` `facebook` `instagram` `tiktok` `youtube` `press` `friend` `school` `search` `other`. Sent since 2 December 2026 (parent-app#138). |
 
