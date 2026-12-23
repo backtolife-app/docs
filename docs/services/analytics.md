@@ -13,6 +13,7 @@ This page is the reference for every event. **Any change to an event ships with 
 | Session replay | **Off in both apps.** In the user app it stays off for good, because the users are minors. In the parent app it is a separate, later decision, and would need consent, masking, sampling and a retention period. |
 | `app` property | Every event carries `app: parent` or `app: user`, registered once at setup. |
 | No key, no events | The project key comes from the `POSTHOG_API_KEY` dart-define. A build without it sends nothing. |
+| A switch per event | Since 23 December 2026 every event has a switch in Admin › Settings › App settings (one card per app, the lists in the backend's `App\Support\AppSettings`), the SDK's screen views, rage clicks and lifecycle events included: switched off, it is not sent at all. The defaults: everything on but those three SDK events and the user app's two telemetry events (`scroll_session_started`, `reels_protection_capture_ended`). An event the backend does not list yet goes out unswitched. |
 | Backend events | One event comes from the backend, because no app sees that moment: `referral_reward_granted` for the referrer's month (section Referral). Same name, same person (the user id), same `app` property. The backend's key is `POSTHOG_KEY` in its `.env`; without it nothing is sent. |
 
 The wrappers: [`lib/helpers/analytics.dart`](https://github.com/backtolife-app/user-app/blob/develop/lib/helpers/analytics.dart) in the user app and the same path in the parent app. Event names live there as constants, so a name typo is a compile error.
@@ -125,6 +126,8 @@ The invite funnel, from opening the screen to the two free months. The first thr
 
 ### Automatic
 
+The SDK's own events. Off by default since 23 December 2026 (the month's million events had run out on 18 December with `$screen` at 55 % and the SDK's `$rageclick` autocapture at 11 %, read by nobody); the admin page switches them on per app.
+
 | Event | App | When |
 |-------|-----|------|
 | `Application Installed` | both | First launch after install, as PostHog's SDK sees it; on some phones an update counts too. The install mark to read is the apps' own `first_open`, sent once per install. |
@@ -160,3 +163,4 @@ Subscriber attributes are **not** copied to PostHog persons, so the email Revenu
 2. Call `Analytics.track(AnalyticsEvent.<name>, {...})` where the action happens. Do not await it.
 3. Put values in properties, never typed text.
 4. Add the row to this page in the same PR.
+5. Add the name, a short label and its default to the backend's `App\Support\AppSettings` (`FEED_APP_EVENTS` or `PARENT_APP_EVENTS`), so the admin page can switch it off; an event off by default goes into the app's `AnalyticsSettings.offByDefault` too.
